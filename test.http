@@ -1,0 +1,96 @@
+### Health Check
+GET http://localhost:3000/api/health
+
+### Step 1: Create a User
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Step 2: Create First Bill (Replace USER_ID with actual ID from Step 1)
+POST http://localhost:3000/api/users/ad7c70aa-5c84-4437-bd8a-f90bcb477fb3/bills
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "dueDate": "2024-12-01",
+  "description": "Electricity Bill"
+}
+
+### Step 3: Create Second Bill
+POST http://localhost:3000/api/users/ad7c70aa-5c84-4437-bd8a-f90bcb477fb3/bills
+Content-Type: application/json
+
+{
+  "amount": 75,
+  "dueDate": "2024-12-05",
+  "description": "Water Bill"
+}
+
+### Step 4: Create Third Bill
+POST http://localhost:3000/api/users/ad7c70aa-5c84-4437-bd8a-f90bcb477fb3/bills
+Content-Type: application/json
+
+{
+  "amount": 50,
+  "dueDate": "2024-12-10",
+  "description": "Internet Bill"
+}
+
+### Step 5: Pay First Bill ON TIME (Replace BILL_ID with actual ID from Step 2)
+POST http://localhost:3000/api/bills/REPLACE_WITH_BILL_ID/pay
+Content-Type: application/json
+
+{
+  "paymentDate": "2024-11-30"
+}
+
+### Step 6: Pay Second Bill ON TIME (Replace BILL_ID with actual ID from Step 3)
+POST http://localhost:3000/api/bills/REPLACE_WITH_BILL_ID/pay
+Content-Type: application/json
+
+{
+  "paymentDate": "2024-12-05"
+}
+
+### Step 7: Check Eligibility (should need 1 more payment)
+GET http://localhost:3000/api/users/REPLACE_WITH_USER_ID/reward-eligibility
+
+### Step 8: Pay Third Bill ON TIME (Replace BILL_ID with actual ID from Step 4)
+### 🎉 This should trigger the reward!
+POST http://localhost:3000/api/bills/REPLACE_WITH_BILL_ID/pay
+Content-Type: application/json
+
+{
+  "paymentDate": "2024-12-09"
+}
+
+### Step 9: Check User's Rewards (should show $10 Amazon Gift Card!)
+GET http://localhost:3000/api/users/REPLACE_WITH_USER_ID/rewards
+
+### Step 10: View All User Bills
+GET http://localhost:3000/api/users/REPLACE_WITH_USER_ID/bills
+
+### Test Late Payment (Create another bill and pay it late)
+POST http://localhost:3000/api/users/REPLACE_WITH_USER_ID/bills
+Content-Type: application/json
+
+{
+  "amount": 60,
+  "dueDate": "2024-12-15",
+  "description": "Phone Bill"
+}
+
+### Pay the bill LATE (after due date)
+POST http://localhost:3000/api/bills/REPLACE_WITH_BILL_ID/pay
+Content-Type: application/json
+
+{
+  "paymentDate": "2024-12-20"
+}
+
+### Check eligibility again (should be affected by late payment)
+GET http://localhost:3000/api/users/REPLACE_WITH_USER_ID/reward-eligibility
